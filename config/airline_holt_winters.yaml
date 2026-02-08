@@ -1,0 +1,18 @@
+# Holt-Winters configuration tuned for AirlinePassengers dataset
+# Multiplicative seasonality captures the increasing amplitude of seasonal swings.
+
+dataset: "airline_passengers"
+
+model_type: "holt_winters"
+
+holt_winters:
+  alpha: 0.3
+  beta: 0.1
+  gamma: 0.6
+  seasonality: 12
+  multiplicative: true
+
+horizon: 12
+grace_period: null
+print_every: 20
+output_file: null

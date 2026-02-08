@@ -1,0 +1,34 @@
+# Default configuration for Online Time Series Forecasting
+# See README.md for parameter descriptions.
+
+# --- Data ---
+dataset: "airline_passengers"  # Options: "airline_passengers", "water_flow", or path to CSV
+csv_target_column: null        # Required when dataset is a CSV path
+csv_parse_dates: null          # Column name to parse as datetime (optional)
+
+# --- Model ---
+model_type: "snarimax"  # Options: "snarimax", "holt_winters"
+
+snarimax:
+  p: 12        # Autoregressive order
+  d: 1         # Differencing order
+  q: 0         # Moving average order
+  m: 12        # Seasonal period (1 = non-seasonal)
+  sp: 0        # Seasonal AR order
+  sd: 1        # Seasonal differencing order
+  sq: 0        # Seasonal MA order
+
+holt_winters:
+  alpha: 0.3          # Level smoothing
+  beta: 0.1           # Trend smoothing (null to disable)
+  gamma: 0.6          # Seasonal smoothing (null to disable)
+  seasonality: 12     # Seasonal period
+  multiplicative: true
+
+# --- Evaluation ---
+horizon: 12            # Number of steps ahead to forecast
+grace_period: null     # Warmup samples before evaluation (null = horizon)
+
+# --- Output ---
+print_every: 20        # Print progress every N steps (0 = silent)
+output_file: null      # Path to save forecasts as CSV (null = stdout only)
